@@ -16,7 +16,7 @@ The public workspace is at [postman.com/wikimedia-enterprise](https://www.postma
 
     In **Allowed domains**, enter `https://auth.enterprise.wikimedia.com` for both.
 4. **Let the collection read the vault.** In the vault, click **Settings** and turn on **Allow Vault secrets in scripts**.
-5. **Send your first request.** Open **Metadata > Projects Available** and click **Send**. When Postman asks "Grant Vault access for this execution?", keep **Only this collection** selected and click **Grant Access**.
+5. **Send your first request.** Open **Getting started > 1. Projects Available** and click **Send**. When Postman asks "Grant Vault access for this execution?", keep **Only this collection** selected and click **Grant Access**.
 
 That's all the setup. The collection logs in before your requests and refreshes your access token when it needs to, so you don't need to run **Authentication > Login** or set up an environment.
 
@@ -47,6 +47,7 @@ You can also run **Authentication > Login** yourself; it stores the tokens in th
 
 | Folder | What it covers |
 | :--- | :--- |
+| **Getting started** | Three requests with every value filled in: the available projects, the NASA article from English Wikipedia, and the size and date of the English Wikipedia snapshot. Send them in order after the quick start. |
 | **Authentication** | Login, token refresh and revoke, password changes, and the forgot-password flow. |
 | **Metadata** | Available projects, languages, namespaces, and project codes. |
 | **Snapshot API** | List, inspect, and download project snapshots and their chunks. The **Structured Contents Snapshots (Beta)** and **Wikidata Snapshots (Beta)** folders do the same for Structured Contents and for Wikidata items and properties. |

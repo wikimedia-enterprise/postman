@@ -2,12 +2,212 @@
   "info": {
     "_postman_id": "438d4b7c-ed56-4b43-8535-14441115f733",
     "name": "Wikimedia Enterprise APIs",
-    "description": "The Wikimedia Enterprise APIs give you high-volume, read-only access to Wikipedia and other [supported Wikimedia projects](https://enterprise.wikimedia.com/project-data/). Use this collection to try every endpoint in version 2.1.0 of the API before you write code.\n\n# Get started\n\n1. **Create an account.** [Sign up for a free account](https://dashboard.enterprise.wikimedia.com/signup/) and verify your email. No credit card is required.\n2. **Store your credentials in Postman Vault.** Your local vault keeps them encrypted and doesn't sync them to the Postman Cloud. Click **Vault** in the footer of the Postman window. If Postman asks you to create a vault key, keep a copy in your password manager. Then click **Add new secret** and create two secrets:\n    - `wmeUsername`: your Wikimedia Enterprise username, in lowercase\n    - `wmePassword`: your Wikimedia Enterprise password\n\n    In **Allowed domains**, enter `https://auth.enterprise.wikimedia.com` for both.\n3. **Let the collection read the vault.** In the vault, click **Settings** and turn on **Allow Vault secrets in scripts**.\n4. **Send your first request.** Open **Metadata > Projects Available** and click **Send**. When Postman asks \"Grant Vault access for this execution?\", keep **Only this collection** selected and click **Grant Access**.\n\nThat's all the setup. The collection logs in before your requests and refreshes your access token when it needs to, so you don't need to run **Authentication > Login** or set up an environment.\n\n# Choose an API\n\n- **[Snapshot API](https://enterprise.wikimedia.com/docs/snapshot/):** every article in a project, downloaded as one compressed file. Use it to work with a whole project, such as all of English Wikipedia.\n- **[On-demand API](https://enterprise.wikimedia.com/docs/on-demand/):** the current version of a single article, by name. Use it when you need specific articles.\n- **[Realtime API](https://enterprise.wikimedia.com/docs/realtime/):** updates as they happen, as a stream or as hourly **Realtime: Batch** files. It requires a paid account.\n\nBeta requests for Structured Contents and Wikidata are in the folders of the APIs that offer them. For help deciding, see [Choose the right API for the job](https://enterprise.wikimedia.com/docs/best-practices/#choose-the-right-api-for-the-job).\n\n# Try these requests\n\nTo set a value like `{{articlename}}`, hover over it in the request URL and type in the box that appears.\n\n- **On-demand API > Article Lookup:** set `{{articlename}}` to `NASA` to get the article from English Wikipedia.\n- **Snapshot API > Snapshot Info:** set `{{snapshot_identifier}}` to `enwiki_namespace_0` to see the size and date of the English Wikipedia snapshot before you download it.\n\n# If a request fails\n\n- **\"Wikimedia Enterprise credentials not found\":** check that both secrets exist with exactly those names (step 2) and that **Allow Vault secrets in scripts** is on (step 3).\n- **You chose Deny Access by mistake:** in the vault, open **Settings**, then the **Manage access** tab, and click **Grant Access** next to the collection.\n- **401 Unauthorized:** check your username and password in the vault. The Postman Console shows each login and refresh.\n\n# Learn more\n\n- [Documentation](https://enterprise.wikimedia.com/docs/) and [API reference](https://enterprise.wikimedia.com/docs/api/), including account limits and every response field\n- [Status page](https://status.enterprise.wikimedia.com/) and support through [your dashboard](https://dashboard.enterprise.wikimedia.com/)\n- [Report a problem with this collection](https://github.com/wikimedia-enterprise/postman/issues) on GitHub\n- [Contact us](https://enterprise.wikimedia.com/contact/) to talk about a paid account\n\n# **License**\n\nCopyright 2026 Wikimedia, LLC. Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).\n\nThis tool is not covered under Wikimedia Enterprise SLA.\n\nContent returned by the APIs comes from Wikipedia and other Wikimedia projects and keeps its own license, which each article states in its `license` field.",
+    "description": "The Wikimedia Enterprise APIs give you high-volume, read-only access to Wikipedia and other [supported Wikimedia projects](https://enterprise.wikimedia.com/project-data/). Use this collection to try every endpoint in version 2.1.0 of the API before you write code.\n\n# Get started\n\n1. **Create an account.** [Sign up for a free account](https://dashboard.enterprise.wikimedia.com/signup/) and verify your email. No credit card is required.\n2. **Store your credentials in Postman Vault.** Your local vault keeps them encrypted and doesn't sync them to the Postman Cloud. Click **Vault** in the footer of the Postman window. If Postman asks you to create a vault key, keep a copy in your password manager. Then click **Add new secret** and create two secrets:\n    - `wmeUsername`: your Wikimedia Enterprise username, in lowercase\n    - `wmePassword`: your Wikimedia Enterprise password\n\n    In **Allowed domains**, enter `https://auth.enterprise.wikimedia.com` for both.\n3. **Let the collection read the vault.** In the vault, click **Settings** and turn on **Allow Vault secrets in scripts**.\n4. **Send your first request.** Open **Getting started > 1. Projects Available** and click **Send**. When Postman asks \"Grant Vault access for this execution?\", keep **Only this collection** selected and click **Grant Access**.\n\nThat's all the setup. The collection logs in before your requests and refreshes your access token when it needs to, so you don't need to run **Authentication > Login** or set up an environment.\n\n# Choose an API\n\n- **[Snapshot API](https://enterprise.wikimedia.com/docs/snapshot/):** every article in a project, downloaded as one compressed file. Use it to work with a whole project, such as all of English Wikipedia.\n- **[On-demand API](https://enterprise.wikimedia.com/docs/on-demand/):** the current version of a single article, by name. Use it when you need specific articles.\n- **[Realtime API](https://enterprise.wikimedia.com/docs/realtime/):** updates as they happen, as a stream or as hourly **Realtime: Batch** files. It requires a paid account.\n\nBeta requests for Structured Contents and Wikidata are in the folders of the APIs that offer them. For help deciding, see [Choose the right API for the job](https://enterprise.wikimedia.com/docs/best-practices/#choose-the-right-api-for-the-job).\n\n# Try these requests\n\nThe **Getting started** folder takes you from setup to real data in three requests, with every value filled in:\n\n1. **Projects Available:** the projects you can work with.\n2. **Article Lookup:** the NASA article from English Wikipedia, limited to a few fields.\n3. **Snapshot Info:** the size and date of the English Wikipedia snapshot, before you download it.\n\nThe API folders have the same requests with variables such as `{{articlename}}`. To set one, hover over it in the request URL and type in the box that appears.\n\n# If a request fails\n\n- **\"Wikimedia Enterprise credentials not found\":** check that both secrets exist with exactly those names (step 2) and that **Allow Vault secrets in scripts** is on (step 3).\n- **You chose Deny Access by mistake:** in the vault, open **Settings**, then the **Manage access** tab, and click **Grant Access** next to the collection.\n- **401 Unauthorized:** check your username and password in the vault. The Postman Console shows each login and refresh.\n\n# Learn more\n\n- [Documentation](https://enterprise.wikimedia.com/docs/) and [API reference](https://enterprise.wikimedia.com/docs/api/), including account limits and every response field\n- [Status page](https://status.enterprise.wikimedia.com/) and support through [your dashboard](https://dashboard.enterprise.wikimedia.com/)\n- [Report a problem with this collection](https://github.com/wikimedia-enterprise/postman/issues) on GitHub\n- [Contact us](https://enterprise.wikimedia.com/contact/) to talk about a paid account\n\n# **License**\n\nCopyright 2026 Wikimedia, LLC. Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).\n\nThis tool is not covered under Wikimedia Enterprise SLA.\n\nContent returned by the APIs comes from Wikipedia and other Wikimedia projects and keeps its own license, which each article states in its `license` field.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "7254444",
     "version": "2.1.0"
   },
   "item": [
+    {
+      "name": "Getting started",
+      "item": [
+        {
+          "name": "1. Projects Available",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{api_server}}/v2/projects",
+              "host": [
+                "{{api_server}}"
+              ],
+              "path": [
+                "v2",
+                "projects"
+              ]
+            },
+            "description": "Lists the projects you can work with, with each one's identifier, name, and language. Each `identifier`, such as `enwiki` for English Wikipedia, is what the next two requests use: as a filter in Article Lookup and in the snapshot name `enwiki_namespace_0`.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/projects/POST/v2/projects)"
+          },
+          "response": [
+            {
+              "name": "All projects (first 3)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{api_server}}/v2/projects",
+                  "host": [
+                    "{{api_server}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "projects"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"name\": \"Vikipediya\",\n    \"identifier\": \"gagwiki\",\n    \"url\": \"https://gag.wikipedia.org\",\n    \"code\": \"wiki\",\n    \"in_language\": {\n      \"identifier\": \"gag\"\n    }\n  },\n  {\n    \"name\": \"Wikipediya\",\n    \"identifier\": \"kbpwiki\",\n    \"url\": \"https://kbp.wikipedia.org\",\n    \"code\": \"wiki\",\n    \"in_language\": {\n      \"identifier\": \"kbp\"\n    }\n  },\n  {\n    \"name\": \"Vikipedija\",\n    \"identifier\": \"isvwiki\",\n    \"url\": \"https://isv.wikipedia.org\",\n    \"code\": \"wiki\",\n    \"in_language\": {\n      \"identifier\": \"isv\"\n    }\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "2. Article Lookup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filters\": [\n    {\n      \"field\": \"is_part_of.identifier\",\n      \"value\": \"enwiki\"\n    }\n  ],\n  \"fields\": [\n    \"name\",\n    \"identifier\",\n    \"abstract\",\n    \"url\",\n    \"date_modified\",\n    \"version.identifier\",\n    \"is_part_of.identifier\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{api_server}}/v2/articles/NASA",
+              "host": [
+                "{{api_server}}"
+              ],
+              "path": [
+                "v2",
+                "articles",
+                "NASA"
+              ]
+            },
+            "description": "Returns the NASA article from English Wikipedia. The `filters` in the body pick English Wikipedia; without them, you get the article from every project that has one by that name. The `fields` list keeps the response to a few fields; without it, you get the full article, including its HTML and wikitext.\n\nTo look up another article, replace `NASA` in the URL with its name. **On-demand API > Article Lookup** is the same request with a variable for the name.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/articles/POST/v2/articles/{name})"
+          },
+          "response": [
+            {
+              "name": "NASA in English Wikipedia, select fields",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"filters\": [\n    {\n      \"field\": \"is_part_of.identifier\",\n      \"value\": \"enwiki\"\n    }\n  ],\n  \"fields\": [\n    \"name\",\n    \"identifier\",\n    \"abstract\",\n    \"url\",\n    \"date_modified\",\n    \"version.identifier\",\n    \"is_part_of.identifier\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{api_server}}/v2/articles/NASA",
+                  "host": [
+                    "{{api_server}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "articles",
+                    "NASA"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"identifier\": 18426568,\n    \"abstract\": \"The National Aeronautics and Space Administration is an independent agency of the U.S. federal government responsible for the United States' civil space program, as well as research in aeronautics and space. Headquartered in Washington, D.C., NASA operates ten field centers across the US and is organized into three mission directorates: Human Spaceflight, Research and Technology, and Science. Established in 1958 amid the Space Race, NASA succeeded the National Advisory Committee for Aeronautics (NACA) to give the US space program a distinct civilian orientation focused on peaceful applications. Since then, it has led most American spaceflight programs, including Project Mercury, Project Gemini, the Apollo program, Skylab, the Space Shuttle, the International Space Station (ISS), and the ongoing multinational Artemis program. NASA maintains extensive ground and communications infrastructure, including the Deep Space Network and the Near Earth Network. Its science programs focus on Earth observation through the Earth Observing System, heliophysics research, Solar System exploration with robotic missions such as New Horizons and the Perseverance rover, and astrophysics investigations using space-based observatories including the James Webb Space Telescope and the Hubble Space Telescope. The Launch Services Program oversees operations for uncrewed launches. The agency supports the ISS through international partnerships and highly successful commercial initiatives, such as the Commercial Crew Program and Commercial Resupply Services. NASA also leads the development of the Orion spacecraft and the Space Launch System rocket for the Artemis program. NASA collaborates globally with organizations including the European Space Agency (ESA), the Japan Aerospace Exploration Agency (JAXA), the Canadian Space Agency (CSA), and Russia's Roscosmos, as well as domestically with US agencies such as the National Oceanic and Atmospheric Administration, the United States Geological Survey, and the United States Space Force. NASA's missions and media initiatives, including the NASA+ streaming service, contribute significantly to its public visibility and outreach. The agency has also influenced popular culture since the historic Apollo 11 Moon landing in 1969. For fiscal year 2026, NASA was authorized a budget of $24.4 billion and employs approximately 18,400 civil servants; since December 2025, its administrator has been Jared Isaacman.\",\n    \"url\": \"https://en.wikipedia.org/wiki/NASA\",\n    \"date_modified\": \"2026-11-05T17:10:30Z\",\n    \"version\": {\n      \"identifier\": 1383926477\n    },\n    \"is_part_of\": {\n      \"identifier\": \"enwiki\"\n    },\n    \"name\": \"NASA\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "3. Snapshot Info",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fields\": [\n    \"identifier\",\n    \"date_modified\",\n    \"size\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{api_server}}/v2/snapshots/enwiki_namespace_0",
+              "host": [
+                "{{api_server}}"
+              ],
+              "path": [
+                "v2",
+                "snapshots",
+                "enwiki_namespace_0"
+              ]
+            },
+            "description": "Returns the date and size of the English Wikipedia snapshot, so you know what a full download involves before you start one. The `fields` list keeps the response short; without it, you also get the snapshot's version, language, and the list of chunks it is split into.\n\n**Snapshot API > Snapshot Info** is the same request with a variable for the snapshot, and **Snapshot API > Snapshot Download** downloads it.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots/{identifier})"
+          },
+          "response": [
+            {
+              "name": "English Wikipedia",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fields\": [\n    \"identifier\",\n    \"date_modified\",\n    \"size\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{api_server}}/v2/snapshots/enwiki_namespace_0",
+                  "host": [
+                    "{{api_server}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "snapshots",
+                    "enwiki_namespace_0"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"identifier\": \"enwiki_namespace_0\",\n  \"date_modified\": \"2026-12-01T01:20:05.583739139Z\",\n  \"size\": {\n    \"value\": 154589.134,\n    \"unit_text\": \"MB\"\n  }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Three requests that take you from setup to real data, with every value filled in. Set up the vault first (see the collection overview), then send them in order."
+    },
     {
       "name": "Authentication",
       "item": [
