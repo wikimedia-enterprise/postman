@@ -59,6 +59,8 @@ The collection covers every endpoint in version 2.1.0 of the API. Where an endpo
 
 The collection's version is the version of the Wikimedia Enterprise OpenAPI definition it covers: collection 2.1.0 covers API version 2.1.0, the same version as the [API reference](https://enterprise.wikimedia.com/docs/api/). Each release is tagged `vX.Y.Z` with that number. A fix to the collection alone, such as a script, a description or a saved example, keeps the API version and adds a build number: `2.1.0+1`, then `2.1.0+2`.
 
+To check the collection against the OpenAPI definition, run `npm install`, then `npm run check`. It reports any endpoint without a request, any request that isn't an endpoint, any API reference link that points elsewhere, and a version that differs from the definition's. It reads the published definition by default; `npm run check -- --spec <file>` checks against a local copy.
+
 ## Usage notes
 
 - **Downloads:** download requests return a `307` redirect to a presigned URL that is valid for 60 seconds. The collection doesn't follow it, because snapshot files can be over 100 GB. Copy the URL from the `Location` header (the response body shows it as a link too) and download it with a tool like `curl --location`. The matching **... Headers** request shows the file size first.
