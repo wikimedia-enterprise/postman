@@ -55,6 +55,10 @@ You can also run **Authentication > Login** yourself; it stores the tokens in th
 
 The collection covers every endpoint in version 2.1.0 of the API. Where an endpoint also accepts `GET`, the `POST` request's description says so. Every request links to its entry in the [API reference](https://enterprise.wikimedia.com/docs/api/). The [OpenAPI definition](https://enterprise.wikimedia.com/docs/api/wme-api.yaml) is the full reference for every endpoint and response field.
 
+## Versions
+
+The collection's version is the version of the Wikimedia Enterprise OpenAPI definition it covers: collection 2.1.0 covers API version 2.1.0, the same version as the [API reference](https://enterprise.wikimedia.com/docs/api/). Each release is tagged `vX.Y.Z` with that number. A fix to the collection alone, such as a script, a description or a saved example, keeps the API version and adds a build number: `2.1.0+1`, then `2.1.0+2`.
+
 ## Usage notes
 
 - **Downloads:** download requests return a `307` redirect to a presigned URL that is valid for 60 seconds. The collection doesn't follow it, because snapshot files can be over 100 GB. Copy the URL from the `Location` header (the response body shows it as a link too) and download it with a tool like `curl --location`. The matching **... Headers** request shows the file size first.
