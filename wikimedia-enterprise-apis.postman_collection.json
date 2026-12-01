@@ -2,10 +2,10 @@
   "info": {
     "_postman_id": "438d4b7c-ed56-4b43-8535-14441115f733",
     "name": "Wikimedia Enterprise APIs",
-    "description": "The Wikimedia Enterprise APIs give you high-volume, read-only access to Wikipedia and other [supported Wikimedia projects](https://enterprise.wikimedia.com/project-data/). Use this collection to try every endpoint in version 2.0.1 of the API before you write code.\n\n# Get started\n\n1. **Create an account.** [Sign up for a free account](https://dashboard.enterprise.wikimedia.com/signup/) and verify your email. No credit card is required.\n2. **Store your credentials in Postman Vault.** Your local vault keeps them encrypted and doesn't sync them to the Postman Cloud. Click **Vault** in the footer of the Postman window. If Postman asks you to create a vault key, keep a copy in your password manager. Then click **Add new secret** and create two secrets:\n    - `wmeUsername`: your Wikimedia Enterprise username, in lowercase\n    - `wmePassword`: your Wikimedia Enterprise password\n\n    In **Allowed domains**, enter `https://auth.enterprise.wikimedia.com` for both.\n3. **Let the collection read the vault.** In the vault, click **Settings** and turn on **Allow Vault secrets in scripts**.\n4. **Send your first request.** Open **Metadata > Projects Available** and click **Send**. When Postman asks \"Grant Vault access for this execution?\", keep **Only this collection** selected and click **Grant Access**.\n\nThat's all the setup. The collection logs in before your requests and refreshes your access token when it needs to, so you don't need to run **Authentication > Login** or set up an environment.\n\n# Choose an API\n\n- **[Snapshot API](https://enterprise.wikimedia.com/docs/snapshot/):** every article in a project, downloaded as one compressed file. Use it to work with a whole project, such as all of English Wikipedia.\n- **[On-demand API](https://enterprise.wikimedia.com/docs/on-demand/):** the current version of a single article, by name. Use it when you need specific articles.\n- **[Realtime API](https://enterprise.wikimedia.com/docs/realtime/):** updates as they happen, as a stream or as hourly **Realtime: Batch** files. It requires a paid account.\n\nBeta requests for Structured Contents and Wikidata are in the folders of the APIs that offer them. For help deciding, see [Choose the right API for the job](https://enterprise.wikimedia.com/docs/best-practices/#choose-the-right-api-for-the-job).\n\n# Try these requests\n\nTo set a value like `{{articlename}}`, hover over it in the request URL and type in the box that appears.\n\n- **On-demand API > Article Lookup:** set `{{articlename}}` to `NASA` to get the article from English Wikipedia.\n- **Snapshot API > Snapshot Info:** set `{{snapshot_identifier}}` to `enwiki_namespace_0` to see the size and date of the English Wikipedia snapshot before you download it.\n\n# If a request fails\n\n- **\"Wikimedia Enterprise credentials not found\":** check that both secrets exist with exactly those names (step 2) and that **Allow Vault secrets in scripts** is on (step 3).\n- **You chose Deny Access by mistake:** in the vault, open **Settings**, then the **Manage access** tab, and click **Grant Access** next to the collection.\n- **401 Unauthorized:** check your username and password in the vault. The Postman Console shows each login and refresh.\n\n# Learn more\n\n- [Documentation](https://enterprise.wikimedia.com/docs/) and [API reference](https://enterprise.wikimedia.com/docs/api/), including account limits and every response field\n- [Status page](https://status.enterprise.wikimedia.com/) and support through [your dashboard](https://dashboard.enterprise.wikimedia.com/)\n- [Report a problem with this collection](https://github.com/wikimedia-enterprise/postman/issues) on GitHub\n- [Contact us](https://enterprise.wikimedia.com/contact/) to talk about a paid account\n\n# **License**\n\nCopyright 2026 Wikimedia, LLC. Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).\n\nThis tool is not covered under Wikimedia Enterprise SLA.\n\nContent returned by the APIs comes from Wikipedia and other Wikimedia projects and keeps its own license, which each article states in its `license` field.",
+    "description": "The Wikimedia Enterprise APIs give you high-volume, read-only access to Wikipedia and other [supported Wikimedia projects](https://enterprise.wikimedia.com/project-data/). Use this collection to try every endpoint in version 2.1.0 of the API before you write code.\n\n# Get started\n\n1. **Create an account.** [Sign up for a free account](https://dashboard.enterprise.wikimedia.com/signup/) and verify your email. No credit card is required.\n2. **Store your credentials in Postman Vault.** Your local vault keeps them encrypted and doesn't sync them to the Postman Cloud. Click **Vault** in the footer of the Postman window. If Postman asks you to create a vault key, keep a copy in your password manager. Then click **Add new secret** and create two secrets:\n    - `wmeUsername`: your Wikimedia Enterprise username, in lowercase\n    - `wmePassword`: your Wikimedia Enterprise password\n\n    In **Allowed domains**, enter `https://auth.enterprise.wikimedia.com` for both.\n3. **Let the collection read the vault.** In the vault, click **Settings** and turn on **Allow Vault secrets in scripts**.\n4. **Send your first request.** Open **Metadata > Projects Available** and click **Send**. When Postman asks \"Grant Vault access for this execution?\", keep **Only this collection** selected and click **Grant Access**.\n\nThat's all the setup. The collection logs in before your requests and refreshes your access token when it needs to, so you don't need to run **Authentication > Login** or set up an environment.\n\n# Choose an API\n\n- **[Snapshot API](https://enterprise.wikimedia.com/docs/snapshot/):** every article in a project, downloaded as one compressed file. Use it to work with a whole project, such as all of English Wikipedia.\n- **[On-demand API](https://enterprise.wikimedia.com/docs/on-demand/):** the current version of a single article, by name. Use it when you need specific articles.\n- **[Realtime API](https://enterprise.wikimedia.com/docs/realtime/):** updates as they happen, as a stream or as hourly **Realtime: Batch** files. It requires a paid account.\n\nBeta requests for Structured Contents and Wikidata are in the folders of the APIs that offer them. For help deciding, see [Choose the right API for the job](https://enterprise.wikimedia.com/docs/best-practices/#choose-the-right-api-for-the-job).\n\n# Try these requests\n\nTo set a value like `{{articlename}}`, hover over it in the request URL and type in the box that appears.\n\n- **On-demand API > Article Lookup:** set `{{articlename}}` to `NASA` to get the article from English Wikipedia.\n- **Snapshot API > Snapshot Info:** set `{{snapshot_identifier}}` to `enwiki_namespace_0` to see the size and date of the English Wikipedia snapshot before you download it.\n\n# If a request fails\n\n- **\"Wikimedia Enterprise credentials not found\":** check that both secrets exist with exactly those names (step 2) and that **Allow Vault secrets in scripts** is on (step 3).\n- **You chose Deny Access by mistake:** in the vault, open **Settings**, then the **Manage access** tab, and click **Grant Access** next to the collection.\n- **401 Unauthorized:** check your username and password in the vault. The Postman Console shows each login and refresh.\n\n# Learn more\n\n- [Documentation](https://enterprise.wikimedia.com/docs/) and [API reference](https://enterprise.wikimedia.com/docs/api/), including account limits and every response field\n- [Status page](https://status.enterprise.wikimedia.com/) and support through [your dashboard](https://dashboard.enterprise.wikimedia.com/)\n- [Report a problem with this collection](https://github.com/wikimedia-enterprise/postman/issues) on GitHub\n- [Contact us](https://enterprise.wikimedia.com/contact/) to talk about a paid account\n\n# **License**\n\nCopyright 2026 Wikimedia, LLC. Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).\n\nThis tool is not covered under Wikimedia Enterprise SLA.\n\nContent returned by the APIs comes from Wikipedia and other Wikimedia projects and keeps its own license, which each article states in its `license` field.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "7254444",
-    "version": "2.0.1"
+    "version": "2.1.0"
   },
   "item": [
     {
@@ -102,7 +102,7 @@
                 "login"
               ]
             },
-            "description": "Create new access, id, and refresh tokens with your valid username and password.\n\nThe access token lasts 24 hours. When it runs out, use the refresh token with **Refresh Token** to get a new one. Log in again when the refresh token expires after 90 days or has been used 90 times.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/authentication/POST/v1/login)"
+            "description": "Creates new access, id, and refresh tokens with your valid username and password.\n\nThe access token lasts 24 hours. When it runs out, use the refresh token with **Refresh Token** to get a new one. Log in again when the refresh token expires after 90 days or has been used 90 times.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/authentication/POST/v1/login)"
           },
           "response": [
             {
@@ -240,7 +240,7 @@
                 "token-refresh"
               ]
             },
-            "description": "Provides new access and id tokens with your valid username and refresh token.\n\nRefresh returns a new access token but no new refresh token, so keep using the one from **Login**.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/authentication/POST/v1/token-refresh)"
+            "description": "Creates new access and id tokens with your valid username and refresh token.\n\nRefresh returns a new access token but no new refresh token, so keep using the one from **Login**.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/authentication/POST/v1/token-refresh)"
           },
           "response": [
             {
@@ -767,7 +767,7 @@
                 "snapshots"
               ]
             },
-            "description": "Returns a list of available project snapshots by namespace. Includes identifiers, file sizes and other relevant metadata.\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots)"
+            "description": "Lists available project snapshots by namespace. Includes identifiers, file sizes, and other metadata.\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots)"
           },
           "response": [
             {
@@ -816,7 +816,7 @@
                 "{{snapshot_identifier}}"
               ]
             },
-            "description": "Information on a specific snapshot bundle. Includes identifiers, file sizes and other relevant metadata.\n\nRequired: `{{snapshot_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots/{identifier})"
+            "description": "Returns information for one snapshot bundle. Includes identifiers, file sizes, and other metadata.\n\nRequired: `{{snapshot_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots/{identifier})"
           },
           "response": [
             {
@@ -1002,7 +1002,7 @@
                 "chunks"
               ]
             },
-            "description": "Returns a list of available chunks for a specific snapshot. Includes chunk identifiers and other relevant metadata.\n\nRequired: `{{snapshot_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots/{identifier}/chunks)"
+            "description": "Lists available chunks for a given snapshot. Includes chunk identifiers and other metadata.\n\nRequired: `{{snapshot_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots/{identifier}/chunks)"
           },
           "response": []
         },
@@ -1024,7 +1024,7 @@
                 "{{chunk_identifier}}"
               ]
             },
-            "description": "Information on a specific chunk of a snapshot. Includes chunk identifier, size, and other relevant metadata.\n\nRequired: `{{snapshot_identifier}}`, `{{chunk_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots/{snapshot_identifier}/chunks/{chunk_identifier})"
+            "description": "Returns information for a given snapshot chunk. Includes chunk identifier, size, and other metadata.\n\nRequired: `{{snapshot_identifier}}`, `{{chunk_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/POST/v2/snapshots/{snapshot_identifier}/chunks/{chunk_identifier})"
           },
           "response": [
             {
@@ -1087,7 +1087,7 @@
                 "download"
               ]
             },
-            "description": "Downloadable bundle of a specific chunk from a snapshot. Returns a zipped tar file.\n\nReturns `307 Temporary Redirect`. This request doesn't follow the redirect, because the files are large: copy the URL from the `Location` header (the response body shows it as a link too) and download it within 60 seconds, for example with `curl --location`. Don't send your access token to that URL.\n\nTo check the size first, send **Snapshot Chunk Download Headers**. To resume a large download, see [Resumable downloads](https://enterprise.wikimedia.com/docs/snapshot/#resumable-downloads).\n\nRequired: `{{snapshot_identifier}}`, `{{chunk_identifier}}`\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/GET/v2/snapshots/{snapshot_identifier}/chunks/{chunk_identifier}/download)"
+            "description": "Downloads a snapshot chunk holding a bundle of articles.\n\nReturns `307 Temporary Redirect`. This request doesn't follow the redirect, because the files are large: copy the URL from the `Location` header (the response body shows it as a link too) and download it within 60 seconds, for example with `curl --location`. Don't send your access token to that URL.\n\nTo check the size first, send **Snapshot Chunk Download Headers**. To resume a large download, see [Resumable downloads](https://enterprise.wikimedia.com/docs/snapshot/#resumable-downloads).\n\nRequired: `{{snapshot_identifier}}`, `{{chunk_identifier}}`\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/snapshots/GET/v2/snapshots/{snapshot_identifier}/chunks/{chunk_identifier}/download)"
           },
           "response": [],
           "protocolProfileBehavior": {
@@ -1136,7 +1136,7 @@
                     "structured-contents"
                   ]
                 },
-                "description": "Returns a list of available project Structured Contents snapshots.\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/structured-snapshots/POST/v2/snapshots/structured-contents)"
+                "description": "Lists available project Structured Contents snapshots.\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/structured-snapshots/POST/v2/snapshots/structured-contents)"
               },
               "response": []
             },
@@ -1157,7 +1157,7 @@
                     "{{snapshot_identifier}}"
                   ]
                 },
-                "description": "Information on a specific Structured Contents snapshot bundle.\n\nRequired: `{{snapshot_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/structured-snapshots/POST/v2/snapshots/structured-contents/{identifier})"
+                "description": "Returns information for a given Structured Contents snapshot.\n\nRequired: `{{snapshot_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/structured-snapshots/POST/v2/snapshots/structured-contents/{identifier})"
               },
               "response": []
             },
@@ -1239,7 +1239,7 @@
                     "wikidata"
                   ]
                 },
-                "description": "Returns the list of available Wikidata snapshots, currently `items` and `properties`. Includes identifiers, file sizes, record counts, and other relevant metadata.\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/POST/v2/snapshots/wikidata)"
+                "description": "Lists available Wikidata snapshots, currently `items` and `properties`. Includes identifiers, file sizes, record counts, and other metadata.\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/POST/v2/snapshots/wikidata)"
               },
               "response": []
             },
@@ -1260,7 +1260,7 @@
                     "{{wikidata_identifier}}"
                   ]
                 },
-                "description": "Information on the Wikidata `items` or `properties` snapshot. Includes identifier, file size, record count, chunk identifiers, and other relevant metadata.\n\nRequired: `{{wikidata_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/POST/v2/snapshots/wikidata/{identifier})"
+                "description": "Returns information for one Wikidata snapshot, `items` or `properties`. Includes identifier, file size, record count, chunk identifiers, and other metadata.\n\nRequired: `{{wikidata_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/POST/v2/snapshots/wikidata/{identifier})"
               },
               "response": []
             },
@@ -1337,7 +1337,7 @@
                     "chunks"
                   ]
                 },
-                "description": "Returns a list of available chunks for the Wikidata `items` or `properties` snapshot. Includes chunk identifiers and other relevant metadata.\n\nRequired: `{{wikidata_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/POST/v2/snapshots/wikidata/{identifier}/chunks)"
+                "description": "Lists available chunks for the Wikidata `items` or `properties` snapshot. Includes chunk identifiers and other metadata.\n\nRequired: `{{wikidata_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/POST/v2/snapshots/wikidata/{identifier}/chunks)"
               },
               "response": []
             },
@@ -1360,7 +1360,7 @@
                     "{{wikidata_chunk_identifier}}"
                   ]
                 },
-                "description": "Information on a specific chunk of the Wikidata `items` or `properties` snapshot. Includes chunk identifier, size, and other relevant metadata.\n\nRequired: `{{wikidata_identifier}}`, `{{wikidata_chunk_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/POST/v2/snapshots/wikidata/{identifier}/chunks/{chunk_identifier})"
+                "description": "Returns information for one Wikidata snapshot chunk. Includes chunk identifier, size, and other metadata.\n\nRequired: `{{wikidata_identifier}}`, `{{wikidata_chunk_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/POST/v2/snapshots/wikidata/{identifier}/chunks/{chunk_identifier})"
               },
               "response": []
             },
@@ -1392,7 +1392,7 @@
                     "download"
                   ]
                 },
-                "description": "Downloadable bundle of a specific chunk from the Wikidata `items` or `properties` snapshot. Returns a zipped tar file.\n\nReturns `307 Temporary Redirect`. This request doesn't follow the redirect, because the files are large: copy the URL from the `Location` header (the response body shows it as a link too) and download it within 60 seconds, for example with `curl --location`. Don't send your access token to that URL.\n\nTo check the size first, send **Wikidata Snapshot Chunk Download Headers (Beta)**. To resume a large download, see [Resumable downloads](https://enterprise.wikimedia.com/docs/snapshot/#resumable-downloads).\n\nRequired: `{{wikidata_identifier}}`, `{{wikidata_chunk_identifier}}`\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/GET/v2/snapshots/wikidata/{identifier}/chunks/{chunk_identifier}/download)"
+                "description": "Downloads a snapshot chunk holding a bundle of Wikidata `items` or `properties`.\n\nReturns `307 Temporary Redirect`. This request doesn't follow the redirect, because the files are large: copy the URL from the `Location` header (the response body shows it as a link too) and download it within 60 seconds, for example with `curl --location`. Don't send your access token to that URL.\n\nTo check the size first, send **Wikidata Snapshot Chunk Download Headers (Beta)**. To resume a large download, see [Resumable downloads](https://enterprise.wikimedia.com/docs/snapshot/#resumable-downloads).\n\nRequired: `{{wikidata_identifier}}`, `{{wikidata_chunk_identifier}}`\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-snapshots/GET/v2/snapshots/wikidata/{identifier}/chunks/{chunk_identifier}/download)"
               },
               "response": [],
               "protocolProfileBehavior": {
@@ -1480,7 +1480,7 @@
                 "{{articlename}}"
               ]
             },
-            "description": "Most current revision of an article.\n\nRequired: `{{articlename}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/articles/POST/v2/articles/{name})"
+            "description": "Returns the latest revision of an article.\n\nRequired: `{{articlename}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/articles/POST/v2/articles/{name})"
           },
           "response": [
             {
@@ -1731,7 +1731,7 @@
                     "{{wikidata_item_id}}"
                   ]
                 },
-                "description": "Returns data and metadata about the last revision of a given Wikidata Item identifier (Q-number, e.g. Q42). Only gives access to the Main Wikidata graph.\n\nRequired: `{{wikidata_item_id}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata/POST/v2/wikidata/items/{identifier})"
+                "description": "Returns the latest revision of a Wikidata Item for a given QID (e.g. Q42). Only gives access to the Main Wikidata graph.\n\nRequired: `{{wikidata_item_id}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata/POST/v2/wikidata/items/{identifier})"
               },
               "response": [
                 {
@@ -1783,7 +1783,7 @@
                     "{{wikidata_property_id}}"
                   ]
                 },
-                "description": "Returns data and metadata about the last revision of a given Wikidata Property identifier (P-number, e.g. P31).\n\nRequired: `{{wikidata_property_id}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata/POST/v2/wikidata/properties/{identifier})"
+                "description": "Returns the latest revision of a Wikidata Property for a given PID (e.g. P31).\n\nRequired: `{{wikidata_property_id}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata/POST/v2/wikidata/properties/{identifier})"
               },
               "response": []
             },
@@ -1919,7 +1919,7 @@
                 "wikidata"
               ]
             },
-            "description": "Returns a stream of Wikidata item updates, deletions, and visibility changes in real-time.\n\nThe Realtime API requires a paid account.\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/realtime-wikidata/POST/v2/wikidata)"
+            "description": "Returns a real-time stream of Wikidata item and property updates, deletions, and visibility changes.\n\nThe Realtime API requires a paid account.\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/realtime-wikidata/POST/v2/wikidata)"
           },
           "response": []
         },
@@ -2030,7 +2030,7 @@
                     "download"
                   ]
                 },
-                "description": "Downloadable bundle of updated articles by project, namespace, date, and hour. Generated hourly starting at 00:00 UTC each day.\n\nReturns `307 Temporary Redirect`. This request doesn't follow the redirect, because the files are large: copy the URL from the `Location` header (the response body shows it as a link too) and download it within 60 seconds, for example with `curl --location`. Don't send your access token to that URL.\n\nTo check the size first, send **Hourly Batch File Download Headers**. To resume a large download, see [Resumable downloads](https://enterprise.wikimedia.com/docs/snapshot/#resumable-downloads).\n\nRequired: `{{date}}`, `{{hour}}`, `{{snapshot_identifier}}`\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/batches/GET/v2/batches/{date}/{hour}/{identifier}/download)"
+                "description": "Downloads an hourly batch of articles for a given project, namespace, date, and hour. Generated hourly starting at 00:00 UTC each day.\n\nReturns `307 Temporary Redirect`. This request doesn't follow the redirect, because the files are large: copy the URL from the `Location` header (the response body shows it as a link too) and download it within 60 seconds, for example with `curl --location`. Don't send your access token to that URL.\n\nTo check the size first, send **Hourly Batch File Download Headers**. To resume a large download, see [Resumable downloads](https://enterprise.wikimedia.com/docs/snapshot/#resumable-downloads).\n\nRequired: `{{date}}`, `{{hour}}`, `{{snapshot_identifier}}`\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/batches/GET/v2/batches/{date}/{hour}/{identifier}/download)"
               },
               "response": []
             },
@@ -2103,7 +2103,7 @@
                     "{{wikidata_identifier}}"
                   ]
                 },
-                "description": "Information on the hourly Wikidata `items` or `properties` batch for a given date and hour. Includes identifier, file size and other relevant metadata.\n\nRequired: `{{date}}`, `{{hour}}`, `{{wikidata_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-batches/POST/v2/batches/{date}/{hour}/wikidata/{identifier})"
+                "description": "Returns information for one Wikidata `items` or `properties` batch for a given date and hour. Includes identifier, file size, and other metadata.\n\nRequired: `{{date}}`, `{{hour}}`, `{{wikidata_identifier}}`\n\nAlso available as `GET`, with `fields` and `filters` sent as query parameters.\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-batches/POST/v2/batches/{date}/{hour}/wikidata/{identifier})"
               },
               "response": []
             },
@@ -2135,7 +2135,7 @@
                     "download"
                   ]
                 },
-                "description": "Downloadable bundle of the Wikidata items or properties updated in a given date and hour. Generated hourly starting at 00:00 UTC each day.\n\nReturns `307 Temporary Redirect`. This request doesn't follow the redirect, because the files are large: copy the URL from the `Location` header (the response body shows it as a link too) and download it within 60 seconds, for example with `curl --location`. Don't send your access token to that URL.\n\nTo check the size first, send **Wikidata Hourly Batch File Download Headers (Beta)**. To resume a large download, see [Resumable downloads](https://enterprise.wikimedia.com/docs/snapshot/#resumable-downloads).\n\nRequired: `{{date}}`, `{{hour}}`, `{{wikidata_identifier}}`\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-batches/GET/v2/batches/{date}/{hour}/wikidata/{identifier}/download)"
+                "description": "Downloads an hourly batch of Wikidata `items` or `properties` for a given date and hour. Generated hourly starting at 00:00 UTC each day.\n\nReturns `307 Temporary Redirect`. This request doesn't follow the redirect, because the files are large: copy the URL from the `Location` header (the response body shows it as a link too) and download it within 60 seconds, for example with `curl --location`. Don't send your access token to that URL.\n\nTo check the size first, send **Wikidata Hourly Batch File Download Headers (Beta)**. To resume a large download, see [Resumable downloads](https://enterprise.wikimedia.com/docs/snapshot/#resumable-downloads).\n\nRequired: `{{date}}`, `{{hour}}`, `{{wikidata_identifier}}`\n\n[API reference](https://enterprise.wikimedia.com/docs/api/#tag/wikidata-batches/GET/v2/batches/{date}/{hour}/wikidata/{identifier}/download)"
               },
               "response": [],
               "protocolProfileBehavior": {
