@@ -1,0 +1,23 @@
+# One job. `check` compares the collection with the published OpenAPI
+# definition (enterprise.wikimedia.com/docs/api/wme-api.yaml): every operation
+# covered, every request a real operation on the right server, every API
+# reference link pointing at its own operation, and the same version.
+# Exit 3 means the published spec is another version, which happens between
+# a spec release tag and the site shipping it: the job warns instead of
+# failing. Run `npm run check -- --spec <wme-api.yaml>` against the tag then.
+
+default:
+  tags:
+    - gtm
+  interruptible: true
+
+check:
+  image: node:24-alpine
+  script:
+    - npm ci --no-audit --no-fund
+    - npm run check
+  allow_failure:
+    exit_codes: [3]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
