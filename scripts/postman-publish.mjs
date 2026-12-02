@@ -6,9 +6,7 @@
 //   ... --collection <uid>   another collection, such as a scratch copy for a test run
 //   ... --file <path>        another collection file
 //
-// Reading needs POSTMAN_API_KEY, or POSTMAN_ACCESS_KEY (the collection's
-// read-only access key, from Share > Share via API in Postman). --send needs
-// POSTMAN_API_KEY.
+// Needs a Postman API key in POSTMAN_API_KEY.
 //
 // The file carries no IDs. Before an update, the live IDs of folders, requests
 // and saved responses are copied onto a temporary copy of the file, matched by
@@ -34,7 +32,6 @@ const send = args.includes("--send");
 const uid = option("--collection") || PUBLIC_UID;
 const file = option("--file") || "wikimedia-enterprise-apis.postman_collection.json";
 const apiKey = process.env.POSTMAN_API_KEY;
-const accessKey = process.env.POSTMAN_ACCESS_KEY;
 
 const out = [];
 const say = (line = "") => {
@@ -52,15 +49,13 @@ const fail = (message) => {
 };
 
 if (!/^\d+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(uid)) fail(`--collection takes a collection uid (owner id, hyphen, collection id), not "${uid}".`);
-if (!apiKey && !accessKey) fail("set POSTMAN_API_KEY, or POSTMAN_ACCESS_KEY to only compare.");
-if (send && !apiKey) fail("--send needs POSTMAN_API_KEY.");
+if (!apiKey) fail("set POSTMAN_API_KEY to a Postman API key.");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function call(method, body) {
-  const url = apiKey ? `${API}/${uid}` : `${API}/${uid}?access_key=${encodeURIComponent(accessKey)}`;
-  const headers = { "content-type": "application/json" };
-  if (apiKey) headers["x-api-key"] = apiKey;
+  const url = `${API}/${uid}`;
+  const headers = { "content-type": "application/json", "x-api-key": apiKey };
   for (let attempt = 1; ; attempt++) {
     let res;
     try {
@@ -77,13 +72,7 @@ async function call(method, body) {
     }
     const text = await res.text();
     if (res.status >= 500 && attempt < 3) { await sleep(attempt * 5000); continue; }
-    if (!res.ok) {
-      let hint = "";
-      if ((res.status === 401 || res.status === 403) && !apiKey) {
-        hint = " Collection access keys expire after 60 days without use: generate a new one (Share > Share via API) and replace POSTMAN_ACCESS_KEY.";
-      }
-      throw new Error(`${method} ${res.status}: ${text.slice(0, 300)}${hint}`);
-    }
+    if (!res.ok) throw new Error(`${method} ${res.status}: ${text.slice(0, 300)}`);
     return JSON.parse(text);
   }
 }

@@ -61,7 +61,7 @@ The collection's version is the version of the Wikimedia Enterprise OpenAPI defi
 
 To check the collection against the OpenAPI definition, run `npm install`, then `npm run check`. It reports any endpoint without a request, any request that isn't an endpoint, any API reference link that points elsewhere, and a version that differs from the definition's. It reads the published definition by default; `npm run check -- --spec <file>` checks against a local copy.
 
-When a release changes the collection on `main` here, the **Publish to Postman** workflow updates the public workspace. It first lists what the update adds, removes and changes, then waits for a maintainer to approve it. `npm run compare` shows the same list locally, with a Postman API key in `POSTMAN_API_KEY` or the collection's access key in `POSTMAN_ACCESS_KEY`.
+When a release changes the collection on `main` here, the **Publish to Postman** workflow updates the public workspace. A maintainer approves it twice: once to list what the update adds, removes and changes, and once to send it. `npm run compare` shows the same list locally, with a Postman API key in `POSTMAN_API_KEY`.
 
 ## Usage notes
 

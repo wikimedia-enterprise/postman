@@ -1,17 +1,18 @@
 # Publishes the collection to the public Postman workspace
 # (postman.com/wikimedia-enterprise) when a release changes it on main.
 #
+# Both jobs use the `postman` environment, which holds POSTMAN_API_KEY and
+# needs a maintainer's approval, so no job can use the key before someone
+# approves it. A release needs two approvals:
+#
 # 1. compare: lists what the update would add, remove and change, on the
-#    run's summary page. Reads with POSTMAN_ACCESS_KEY, the public
-#    collection's read-only access key (a repository secret). Access keys
-#    expire after 60 days without use; the job says so when that happens.
-# 2. publish: waits for a maintainer to approve it in the `postman`
-#    environment, which holds POSTMAN_API_KEY, then updates the collection,
-#    keeping the live IDs, and compares again to confirm it matches the file.
+#    run's summary page.
+# 2. publish: updates the collection, keeping the live IDs, and compares
+#    again to confirm it matches the file.
 #
 # Run it by hand from the Actions tab. To test, give the uid of a scratch
-# collection: compare is skipped (the access key only reads the public
-# collection) and publish compares before and after the update.
+# collection: compare is skipped and publish compares before and after the
+# update.
 
 name: Publish to Postman
 
@@ -37,6 +38,7 @@ jobs:
   compare:
     if: ${{ !inputs.collection }}
     runs-on: ubuntu-latest
+    environment: postman
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -44,7 +46,7 @@ jobs:
           node-version: 24
       - run: node scripts/postman-publish.mjs
         env:
-          POSTMAN_ACCESS_KEY: ${{ secrets.POSTMAN_ACCESS_KEY }}
+          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
 
   publish:
     needs: compare
