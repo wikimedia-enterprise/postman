@@ -61,6 +61,8 @@ The collection's version is the version of the Wikimedia Enterprise OpenAPI defi
 
 To check the collection against the OpenAPI definition, run `npm install`, then `npm run check`. It reports any endpoint without a request, any request that isn't an endpoint, any API reference link that points elsewhere, and a version that differs from the definition's. It reads the published definition by default; `npm run check -- --spec <file>` checks against a local copy.
 
+When a release changes the collection on `main` here, the **Publish to Postman** workflow updates the public workspace. It first lists what the update adds, removes and changes, then waits for a maintainer to approve it. `npm run compare` shows the same list locally, with a Postman API key in `POSTMAN_API_KEY` or the collection's access key in `POSTMAN_ACCESS_KEY`.
+
 ## Usage notes
 
 - **Downloads:** download requests return a `307` redirect to a presigned URL that is valid for 60 seconds. The collection doesn't follow it, because snapshot files can be over 100 GB. Copy the URL from the `Location` header (the response body shows it as a link too) and download it with a tool like `curl --location`. The matching **... Headers** request shows the file size first.

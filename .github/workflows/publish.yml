@@ -1,0 +1,62 @@
+# Publishes the collection to the public Postman workspace
+# (postman.com/wikimedia-enterprise) when a release changes it on main.
+#
+# 1. compare: lists what the update would add, remove and change, on the
+#    run's summary page. Reads with POSTMAN_ACCESS_KEY, the public
+#    collection's read-only access key (a repository secret). Access keys
+#    expire after 60 days without use; the job says so when that happens.
+# 2. publish: waits for a maintainer to approve it in the `postman`
+#    environment, which holds POSTMAN_API_KEY, then updates the collection,
+#    keeping the live IDs, and compares again to confirm it matches the file.
+#
+# Run it by hand from the Actions tab. To test, give the uid of a scratch
+# collection: compare is skipped (the access key only reads the public
+# collection) and publish compares before and after the update.
+
+name: Publish to Postman
+
+on:
+  push:
+    branches: [main]
+    paths: [wikimedia-enterprise-apis.postman_collection.json]
+  workflow_dispatch:
+    inputs:
+      collection:
+        description: Collection uid to update. Leave empty for the public collection.
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: postman-publish
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: ${{ !inputs.collection }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: node scripts/postman-publish.mjs
+        env:
+          POSTMAN_ACCESS_KEY: ${{ secrets.POSTMAN_ACCESS_KEY }}
+
+  publish:
+    needs: compare
+    if: ${{ always() && (needs.compare.result == 'success' || needs.compare.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    environment: postman
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: node scripts/postman-publish.mjs --send ${COLLECTION:+--collection "$COLLECTION"}
+        env:
+          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+          COLLECTION: ${{ inputs.collection }}
